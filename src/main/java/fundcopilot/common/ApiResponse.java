@@ -1,0 +1,13 @@
+// 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+package fundcopilot.common;
+
+public record ApiResponse<T>(boolean success, T data, String message) {
+
+    public static <T> ApiResponse<T> ok(T data) {
+        return new ApiResponse<>(true, data, "ok");
+    }
+
+    public static <T> ApiResponse<T> fail(String message) {
+        return new ApiResponse<>(false, null, message);
+    }
+}
